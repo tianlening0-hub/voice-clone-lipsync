@@ -18,5 +18,6 @@ jobs:
       - name: Verify local_prep and autodl_runner dry-run flags
         run: |
           python3 scripts/local_prep.py check-env
-          python3 scripts/autodl_runner.py --dry-run --mode train-voice --host 127.0.0.1 --port 22222 --name demo | grep -F -- "--config_path"
-          python3 scripts/autodl_runner.py --dry-run --mode lipsync --host 127.0.0.1 --port 22222 --video a.mp4 --audio b.wav | grep -F -- "7860"
+          mkdir -p /tmp/ci_vcl
+          python3 scripts/autodl_runner.py train-voxcpm2 --work-dir /tmp/ci_vcl --host 127.0.0.1 --port 22222 --dry-run | grep -F -- "--config_path"
+          python3 scripts/autodl_runner.py run-latentsync --work-dir /tmp/ci_vcl --host 127.0.0.1 --port 22222 --dry-run | grep -F -- "7860"
