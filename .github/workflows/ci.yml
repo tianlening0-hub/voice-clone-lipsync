@@ -1,0 +1,22 @@
+name: Cold-Start Smoke Test (macOS)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  macos-cold-start:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: brew install ffmpeg
+
+      - name: Verify local_prep and autodl_runner dry-run flags
+        run: |
+          python3 scripts/local_prep.py check-env
+          python3 scripts/autodl_runner.py --dry-run --mode train-voice --host 127.0.0.1 --port 22222 --name demo | grep -F -- "--config_path"
+          python3 scripts/autodl_runner.py --dry-run --mode lipsync --host 127.0.0.1 --port 22222 --video a.mp4 --audio b.wav | grep -F -- "7860"
