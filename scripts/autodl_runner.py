@@ -81,7 +81,7 @@ def cmd_train_voxcpm2(args):
         "export HF_ENDPOINT=https://hf-mirror.com",
         "cd /root/autodl-tmp/VoxCPM",
         "voxcpm validate --manifest /root/autodl-tmp/voice_data/train.jsonl",
-        "python scripts/train_voxcpm_finetune.py --config /root/autodl-tmp/voice_data/voxcpm2_lora_config.yaml",
+        "python scripts/train_voxcpm_finetune.py --config_path /root/autodl-tmp/voice_data/voxcpm2_lora_config.yaml",
     ])
     steps = [
         ("创建远端数据目录", ssh_base(args) + [f"mkdir -p {remote_data}"]),

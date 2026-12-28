@@ -18,4 +18,4 @@ pip install -r requirements.txt huggingface_hub
 echo ">>> 下载 ByteDance/LatentSync-1.6 模型权重..."
 huggingface-cli download ByteDance/LatentSync-1.6 --local-dir checkpoints
 
-echo "✅ LatentSync v1.6 就绪！可命令行推理，或运行 python gradio_app.py (7865端口) 打开网页版。"
+echo "✅ LatentSync v1.6 就绪！可命令行推理，或运行 python gradio_app.py (默认 7860 端口) 打开网页版。"
